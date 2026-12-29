@@ -102,7 +102,7 @@ nav a:hover {
   border: none;
   cursor: pointer;
   padding: 8px;
-  z-index: 101; /* Ensure it stays on top */
+  z-index: 101;
 }
 
 .hamburger span {
@@ -173,6 +173,7 @@ nav a:hover {
   color: var(--muted);
   box-shadow: none;
 }
+
 .btn.secondary:hover {
   border-color: var(--accent);
   color: white;
@@ -238,11 +239,8 @@ textarea:focus {
   padding-bottom: 20px;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
-  
-  /* Centering Logic */
   padding-inline: calc(50% - 150px);
   scroll-padding-inline: calc(50% - 150px);
-  
   margin-right: 0;
   margin-left: 0;
 }
@@ -251,7 +249,7 @@ textarea:focus {
   min-width: 300px;
   max-width: 320px;
   flex: 0 0 auto;
-  scroll-snap-align: center; /* Center snap */
+  scroll-snap-align: center;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -269,7 +267,7 @@ textarea:focus {
   background: rgba(124, 58, 237, 0.9);
   color: white;
   border: none;
-  width: 40px; /* Slightly smaller for elegance */
+  width: 40px;
   height: 40px;
   border-radius: 50%;
   font-size: 18px;
@@ -277,7 +275,7 @@ textarea:focus {
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 50; /* Higher Z-index to float above cards */
+  z-index: 50;
   transition: all 0.3s ease;
   opacity: 1;
   box-shadow: 0 4px 12px rgba(0,0,0,0.5);
@@ -288,7 +286,6 @@ textarea:focus {
   background: var(--accent);
 }
 
-/* FIX: Arrows inside the container so they aren't cut off */
 .scroll-left { left: 10px; }
 .scroll-right { right: 10px; }
 
@@ -380,12 +377,6 @@ footer {
   transform: translateY(0);
 }
 
-.scroll-to-top.visible {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-}
-
 .scroll-to-top:hover {
   transform: translateY(-2px);
   box-shadow: 0 12px 28px rgba(124, 58, 237, 0.5);
@@ -453,59 +444,59 @@ footer {
 
 /* Carousel */
 .carousel-container {
-    position: relative;
-    width: 100%;
-    height: auto;
-    min-height: 300px;
-    background: #000;
-    border-radius: 12px;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid rgba(255,255,255,0.1);
-    margin-top: 20px;
+  position: relative;
+  width: 100%;
+  height: auto;
+  min-height: 300px;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255,255,255,0.1);
+  margin-top: 20px;
 }
 
 .carousel-track {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .carousel-track img {
-    max-width: 100%;
-    max-height: 400px;
-    display: none;
-    object-fit: contain;
+  max-width: 100%;
+  max-height: 400px;
+  display: none;
+  object-fit: contain;
 }
 
 .carousel-track img.active {
-    display: block;
-    animation: fadeIn 0.3s ease-in-out;
+  display: block;
+  animation: fadeIn 0.3s ease-in-out;
 }
 
 .nav-btn {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background-color: rgba(0, 0, 0, 0.6);
-    color: white;
-    border: none;
-    font-size: 20px;
-    padding: 10px 16px;
-    cursor: pointer;
-    border-radius: 50%;
-    z-index: 10;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.6);
+  color: white;
+  border: none;
+  font-size: 20px;
+  padding: 10px 16px;
+  cursor: pointer;
+  border-radius: 50%;
+  z-index: 10;
 }
 .prev { left: 8px; }
 .next { right: 8px; }
 
 @keyframes fadeIn {
-    from { opacity: 0.5; }
-    to { opacity: 1; }
+  from { opacity: 0.5; }
+  to { opacity: 1; }
 }
 
 .video-container {
@@ -566,20 +557,12 @@ footer {
 .pdf-slide.active { display: flex; }
 
 /* --- RESPONSIVE FIXES --- */
-/* This covers Tablets (768px) and Phones */
 @media (max-width: 768px) {
   .container { padding: 16px; }
-  
-  /* 1. Header Layout */
   .hero { grid-template-columns: 1fr; padding: 32px 0; gap: 24px; }
   .hero h1 { font-size: clamp(22px, 5vw, 32px); }
-  
-  /* 2. Show Hamburger, Hide Text Links */
-  .hamburger { 
-    display: flex; /* Show the icon */
-  }
+  .hamburger { display: flex; }
 
-  /* This is the part that fixes your "text under menu" issue */
   .nav-menu {
     position: absolute;
     top: 100%;
@@ -589,8 +572,6 @@ footer {
     flex-direction: column;
     align-items: center;
     padding: 0;
-    
-    /* Hide logic */
     max-height: 0;
     overflow: hidden;
     opacity: 0;
@@ -599,55 +580,42 @@ footer {
     z-index: 100;
   }
 
-  /* When JS adds the 'active' class, the menu expands */
   .nav-menu.active {
     max-height: 500px;
     opacity: 1;
     padding: 20px;
   }
-  
-  /* Make links big and clickable on mobile */
+
   .nav-menu a {
     width: 100%;
     text-align: center;
     padding: 12px;
     display: block;
   }
-  
+
   .project-card-scroll { min-width: 280px; }
   .cert-grid { grid-template-columns: 1fr; }
   .skills-container { grid-template-columns: 1fr; }
-  
-  /* Hide scroll arrows on mobile/tablet since we can swipe */
   .scroll-arrow { display: none; }
 }
 
 @media (max-width: 520px) {
   header { padding: 8px 0; }
   .logo { width: 40px; height: 40px; font-size: 14px; }
-  
   .project-card-scroll { min-width: 85vw; max-width: 85vw; }
 }
 
 /* --- DESKTOP FIX FOR PROJECT GAP --- */
 @media (min-width: 769px) {
   .project-scroller {
-    /* Remove the huge centering padding on desktop */
-    padding-inline: 0; 
-    
-    /* Align cards to the start (Left) */
-    justify-content: flex-start; 
+    padding-inline: 0;
+    justify-content: flex-start;
     scroll-snap-type: x mandatory;
+    padding-left: 20px;
+    padding-right: 20px;
   }
 
   .project-card-scroll {
-    /* Make them snap to the left edge, not center */
-    scroll-snap-align: start; 
-  }
-  
-  /* Optional: Add slight breathing room on the ends */
-  .project-scroller {
-    padding-left: 20px;
-    padding-right: 20px;
+    scroll-snap-align: start;
   }
 }

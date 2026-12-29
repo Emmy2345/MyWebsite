@@ -7,77 +7,71 @@ const projectsData = {
     description: "Implemented a fully functional, local-based Active Directory environment using Windows Server.",
     video: "Screens/media/project0/active_directory.mp4",
     poster: "Screens/media/project0/ad_thumbnail.png",
-    images:
-      [
-        "Screens/media/project0/ad_add_user.png",
-        "Screens/media/project0/ad_domain_controller.png",
-        "Screens/media/project0/ad_network_sharing.png",
-        "Screens/media/project0/ad_rename.png"
-      ]
+    images: [
+      "Screens/media/project0/ad_add_user.png",
+      "Screens/media/project0/ad_domain_controller.png",
+      "Screens/media/project0/ad_network_sharing.png",
+      "Screens/media/project0/ad_rename.png"
+    ]
   },
   'osTicket': {
     title: "Help Desk Ticketing System (osTicket)",
     description: "Implemented a fully functional, cloud-based ticketing system (osTicket).",
-    images:
-      [
-        "Screens/media/project1/osTicket_login.png",
-        "Screens/media/project1/php_manager.png",
-        "Screens/media/project1/iis.png"
-      ]
+    images: [
+      "Screens/media/project1/osTicket_login.png",
+      "Screens/media/project1/php_manager.png",
+      "Screens/media/project1/iis.png"
+    ]
   },
   'homelab': {
     title: "Home Lab: Network-Wide DNS Sinkhole",
     description: "Built a custom dashboard to monitor home network, block ads, and automate routine tasks.",
     video: "Screens/media/project2/pihole_block.mp4",
     poster: "Screens/media/project2/pihole_thumbnail.png",
-    images:
-      [
-        "Screens/media/project2/pi_hole_blocker.png",
-        "Screens/media/project2/pi_hole_install.png",
-        "Screens/media/project2/pi_hole_dash.png",
-        "Screens/media/project2/pi_hole_log.png",
-        "Screens/media/project2/pi_vnc_viewer.png"
-      ]
+    images: [
+      "Screens/media/project2/pi_hole_blocker.png",
+      "Screens/media/project2/pi_hole_install.png",
+      "Screens/media/project2/pi_hole_dash.png",
+      "Screens/media/project2/pi_hole_log.png",
+      "Screens/media/project2/pi_vnc_viewer.png"
+    ]
   },
   'siem server': {
     title: "SIEM Server Implementation (Wazuh)",
     description: "Configured Wazuh SIEM for real-time threat detection and vulnerability monitoring.",
-    images:
-      [
-        "Screens/media/project3/wazuh_configuration.png",
-        "Screens/media/project3/wazuh_dashboard.png",
-        "Screens/media/project3/wazuh_discover.png",
-        "Screens/media/project3/wazuh_main.png",
-        "Screens/media/project3/wazuh_test.png"
-      ]
+    images: [
+      "Screens/media/project3/wazuh_configuration.png",
+      "Screens/media/project3/wazuh_dashboard.png",
+      "Screens/media/project3/wazuh_discover.png",
+      "Screens/media/project3/wazuh_main.png",
+      "Screens/media/project3/wazuh_test.png"
+    ]
   },
   'podcast website': {
     title: "Podcast Website",
     description: "Co-developed a centralized podcast discovery platform with real-time cloud infrastructure.",
     video: "Screens/media/project4/podcast_website.mp4",
     poster: "Screens/media/project4/podcast_thumbnail.png",
-    images:
-      [
-        "Screens/media/project4/Analytics.png",
-        "Screens/media/project4/Community-Sharing.png",
-        "Screens/media/project4/Favorite.png",
-        "Screens/media/project4/Homepage.png",
-        "Screens/media/project4/Login.png",
-        "Screens/media/project4/Search.png",
-        "Screens/media/project4/Settings.png",
-        "Screens/media/project4/Upload.png"
-      ]
+    images: [
+      "Screens/media/project4/Analytics.png",
+      "Screens/media/project4/Community-Sharing.png",
+      "Screens/media/project4/Favorite.png",
+      "Screens/media/project4/Homepage.png",
+      "Screens/media/project4/Login.png",
+      "Screens/media/project4/Search.png",
+      "Screens/media/project4/Settings.png",
+      "Screens/media/project4/Upload.png"
+    ]
   },
   'policies and standards': {
     title: "Policies and Standards Implementation",
     description: "Maintained corporate policies and standards for IT operations and cybersecurity.",
-    pdfs:
-      [
-        "Screens/documents/Security-Plan.pdf",
-        "Screens/documents/Change-Control-Management-Standard.pdf",
-        "Screens/documents/Least-Privilege-Policy.pdf",
-        "Screens/documents/Session-Termination-Policy.pdf"
-      ]
+    pdfs: [
+      "Screens/documents/Security-Plan.pdf",
+      "Screens/documents/Change-Control-Management-Standard.pdf",
+      "Screens/documents/Least-Privilege-Policy.pdf",
+      "Screens/documents/Session-Termination-Policy.pdf"
+    ]
   },
 };
 
@@ -101,7 +95,6 @@ document.addEventListener('DOMContentLoaded', function () {
   let currentSlideIndex = 0;
   let totalSlides = 0;
 
-  // Function to Open Modal
   function openModal(projectId) {
     const data = projectsData[projectId];
     if (!data) return;
@@ -109,26 +102,16 @@ document.addEventListener('DOMContentLoaded', function () {
     modalTitle.innerText = data.title;
     modalDesc.innerText = data.description;
 
-    // Handle Video
     if (data.video) {
       videoSource.src = data.video;
-
-      // NEW CODE STARTS HERE
-      if (data.poster) {
-        modalVideo.poster = data.poster;
-      } else {
-        modalVideo.poster = ""; // Clear the poster if the project has no specific thumbnail
-      }
-      // NEW CODE ENDS HERE
-
+      modalVideo.poster = data.poster || "";
       modalVideo.parentElement.style.display = 'block';
       modalVideo.load();
     } else {
       modalVideo.parentElement.style.display = 'none';
-      modalVideo.poster = ""; // Cleanup
+      modalVideo.poster = "";
     }
 
-    // Handle Images/PDFs
     modalImages.innerHTML = '';
     currentSlideIndex = 0;
     const projectImages = data.images || [];
@@ -136,19 +119,16 @@ document.addEventListener('DOMContentLoaded', function () {
     totalSlides = projectImages.length + projectPdfs.length;
 
     if (totalSlides > 0) {
-      // Add Images
       projectImages.forEach((imgSrc, index) => {
         const img = document.createElement('img');
         img.src = imgSrc;
         if (index === 0) img.classList.add('active');
         modalImages.appendChild(img);
       });
-      // Add PDFs - SWITCHED TO IFRAME FOR SECURITY POLICY COMPATIBILITY
       projectPdfs.forEach((pdfSrc, index) => {
         const div = document.createElement('div');
         div.className = 'pdf-slide';
         if (projectImages.length === 0 && index === 0) div.classList.add('active');
-        // Switched from <embed> to <iframe>
         div.innerHTML = `<iframe src="${pdfSrc}" style="width:100%;height:600px;border:none;"></iframe>`;
         modalImages.appendChild(div);
       });
@@ -159,23 +139,20 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     modal.style.display = 'flex';
-    document.body.style.overflow = 'hidden'; // Stop background scrolling
+    document.body.style.overflow = 'hidden';
   }
 
-  // Function to Close Modal
   function closeModal() {
     modal.style.display = 'none';
     document.body.style.overflow = 'auto';
     if (modalVideo) modalVideo.pause();
   }
 
-  // Slide Navigation
   function changeSlide(direction) {
     const slides = modalImages.querySelectorAll('img, .pdf-slide');
     if (slides.length === 0) return;
 
     slides[currentSlideIndex].classList.remove('active');
-    // Calculate new index with wrap-around logic
     currentSlideIndex = (currentSlideIndex + direction + totalSlides) % totalSlides;
     slides[currentSlideIndex].classList.add('active');
     updateCounter();
@@ -185,21 +162,16 @@ document.addEventListener('DOMContentLoaded', function () {
     slideCounter.innerText = totalSlides > 0 ? `${currentSlideIndex + 1} / ${totalSlides}` : "";
   }
 
-  // Attach Event Listeners to Buttons
-  const projectButtons = document.querySelectorAll('.project-btn');
-  projectButtons.forEach(btn => {
+  document.querySelectorAll('.project-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      const projectId = btn.getAttribute('data-project');
-      openModal(projectId);
+      openModal(btn.getAttribute('data-project'));
     });
   });
 
-  // Attach Modal Control Listeners
   if (closeBtn) closeBtn.addEventListener('click', closeModal);
   if (prevBtn) prevBtn.addEventListener('click', () => changeSlide(-1));
   if (nextBtn) nextBtn.addEventListener('click', () => changeSlide(1));
 
-  // Close on Outside Click or Escape Key
   window.addEventListener('click', (e) => {
     if (e.target === modal) closeModal();
   });
@@ -210,7 +182,6 @@ document.addEventListener('DOMContentLoaded', function () {
       if (e.key === 'Escape') closeModal();
     }
   });
-
 
   // --- 2. PROJECT SCROLLER ARROWS ---
   const projectScroller = document.getElementById('projectScroller');
@@ -236,7 +207,6 @@ document.addEventListener('DOMContentLoaded', function () {
       projectScroller.scrollBy({ left: scrollAmount, behavior: 'smooth' });
     });
 
-    // Update Arrow Visibility
     function updateArrowVisibility() {
       const scrollLeft = projectScroller.scrollLeft;
       const scrollWidth = projectScroller.scrollWidth;
@@ -254,8 +224,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const scrollToTopBtn = document.getElementById('scrollToTopBtn');
   if (scrollToTopBtn) {
     const toggleScrollToTopButton = () => {
-      const visible = window.scrollY > 240;
-      scrollToTopBtn.classList.toggle('visible', visible);
+      scrollToTopBtn.classList.toggle('visible', window.scrollY > 240);
     };
 
     toggleScrollToTopButton();
@@ -291,8 +260,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-
-  // --- 4. CONTACT FORM (AJAX) ---
+  // --- 5. CONTACT FORM (WEB3FORMS AJAX) ---
   const form = document.getElementById("contactForm");
   const statusMsg = document.getElementById("formStatus");
   const submitBtn = document.getElementById("contactForm-button");
@@ -307,32 +275,29 @@ document.addEventListener('DOMContentLoaded', function () {
       statusMsg.innerHTML = "Sending...";
       if (submitBtn) submitBtn.disabled = true;
 
-      fetch(event.target.action, {
-        method: form.method,
-        body: data,
-        headers: { 'Accept': 'application/json' }
-      }).then(response => {
-        if (response.ok) {
+      try {
+        const response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          body: data,
+          headers: { "Accept": "application/json" }
+        });
+        const result = await response.json();
+
+        if (response.ok && result.success) {
           statusMsg.style.color = "#4ade80";
           statusMsg.innerHTML = "✓ Message sent!";
           form.reset();
           setTimeout(() => { statusMsg.style.display = "none"; }, 5000);
         } else {
-          response.json().then(data => {
-            statusMsg.style.color = "#f87171";
-            if (Object.hasOwn(data, 'errors')) {
-              statusMsg.innerHTML = data["errors"].map(error => error["message"]).join(", ");
-            } else {
-              statusMsg.innerHTML = "Oops! Problem submitting form";
-            }
-          })
+          statusMsg.style.color = "#f87171";
+          statusMsg.innerHTML = result.message || "Oops! Problem submitting form.";
         }
-      }).catch(error => {
+      } catch (error) {
         statusMsg.style.color = "#f87171";
         statusMsg.innerHTML = "Oops! Network error.";
-      }).finally(() => {
+      } finally {
         if (submitBtn) submitBtn.disabled = false;
-      });
+      }
     }
     form.addEventListener("submit", handleSubmit);
   }

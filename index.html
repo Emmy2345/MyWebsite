@@ -10,13 +10,13 @@
                script-src 'self' 'unsafe-inline'; 
                style-src 'self' 'unsafe-inline'; 
                img-src 'self' data: https://*.credly.com; 
-               connect-src 'self' https://formspree.io; 
+               connect-src 'self' https://api.web3forms.com; 
                font-src 'self';
                media-src 'self'; 
                frame-src 'self'; 
                object-src 'self';
                base-uri 'self';
-               form-action 'self' https://formspree.io;">
+               form-action 'self' https://api.web3forms.com;">
 
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
 
@@ -309,9 +309,13 @@
       <section id="contact" style="margin-top:24px">
         <h2>Contact</h2>
         <div class="card" style="margin-top:12px;display:flex;gap:18px;flex-wrap:wrap">
-          <form id="contactForm" action="https://formspree.io/f/mwvprrpl" method="POST" style="flex:1;min-width:260px">
+          <form id="contactForm" action="https://api.web3forms.com/submit" method="POST" style="flex:1;min-width:260px">
+            <input type="hidden" name="access_key" value="31d42217-9c01-485e-8f04-9d27632a4e88">
+            <input type="hidden" name="subject" value="New Portfolio Contact Message">
+            <input type="checkbox" name="botcheck" style="display:none;">
+
             <label style="display:block;margin-bottom:8px;color:var(--muted);font-weight:600">Your Email</label>
-            <input type="email" name="email" required placeholder="recruiter@company.com"
+            <input type="email" name="email" required placeholder="name@example.com"
               style="width:100%;padding:10px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.1);color:inherit;margin-bottom:16px">
 
             <label style="display:block;margin-bottom:8px;color:var(--muted);font-weight:600">Message</label>
@@ -327,7 +331,7 @@
           <div style="min-width:220px;color:var(--muted)">
             <p style="margin-top:0">Email: <a href="mailto:emmanuel098estrella@gmail.com"
                 style="color:var(--accent)">emmanuel098estrella@gmail.com</a></p>
-            <p>Location: Orlando, Florida</p>
+            <p>Location: Lake Forest, Illinois</p>
             <div style="margin-top:8px">Socials:
               <div style="display:flex;gap:8px;margin-top:6px">
                 <a href="https://github.com/Emmy2345" target="_blank" style="color:var(--muted)" aria-label="GitHub">
